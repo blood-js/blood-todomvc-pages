@@ -3,6 +3,7 @@ export function connect(wasm, handle, surface, listen, redraw) {
   const key = surface.dataset.storage
   const encode = new TextEncoder()
   const decode = new TextDecoder('utf-8', { fatal: true })
+  const remaining = document.getElementById('remaining')
   let editing = null
 
   function buffer(size, use) {
@@ -56,6 +57,7 @@ export function connect(wasm, handle, surface, listen, redraw) {
     if (!state) return
     if (localStorage.getItem(key) !== state.stored) localStorage.setItem(key, state.stored)
     if (location.hash !== state.route) location.hash = state.route
+    if (remaining.textContent !== state.summary) remaining.textContent = state.summary
     const resized = surface.clientHeight !== state.height
     if (resized) surface.style.height = state.height + 'px'
     const draft = composer()
